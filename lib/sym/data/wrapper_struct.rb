@@ -16,8 +16,6 @@ module Sym
       :compress
     )
 
-      define_singleton_method(:new, Class.method(:new))
-
       VERSION = 1
 
       attr_accessor :compressed

@@ -32,6 +32,12 @@ module Sym
           expect(unmarshalled.class).to eql(WrapperStruct)
           verify_wrapper_struct(unmarshalled)
         end
+
+        it 'is built from keywords and survives serializing and deserializing' do
+          deserialized = WrapperStruct.deserialize(ws.serialize)
+          expect(deserialized).to eql(ws)
+          verify_wrapper_struct(deserialized)
+        end
       end
 
       context 'Encoder' do
